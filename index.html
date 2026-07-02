@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackstage</title>
+    <style>
+        /* Fondo negro y configuración general */
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Contenedor principal */
+        .container {
+            padding: 20px;
+        }
+
+        /* Nombre principal: Grande, rojo, aparece poco a poco y un poco menos luminoso */
+        .title {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #ff0000;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+            
+            /* Sombra reducida para un brillo más sutil y menos cegador */
+            text-shadow: 0 0 8px #ff0000, 
+                         0 0 15px #ff0000;
+
+            /* Animaciones: fade-in (aparecer poco a poco) y un parpadeo más suave */
+            animation: fadeIn 4s ease-in-out forwards, flickerSuave 2s infinite alternate;
+        }
+
+        /* Mensaje inferior: Más grande y rojo */
+        .subtitle {
+            font-size: 2rem; /* Tamaño de letra más grande */
+            color: #ff2222; /* Color rojo */
+            margin-top: 15px;
+            line-height: 1.6;
+            font-weight: bold;
+            opacity: 0;
+            
+            /* Sombra muy sutil para que combine con el estilo */
+            text-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+            
+            /* Aparece un poco después del título principal */
+            animation: fadeInSub 2s ease-in-out 2.5s forwards;
+        }
+
+        /* Animación para que el título aparezca poco a poco */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Animación para que el subtítulo aparezca después */
+        @keyframes fadeInSub {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        /* Animación de parpadeo sutil adaptada al brillo menor */
+        @keyframes flickerSuave {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow: 0 0 8px #ff0000, 
+                             0 0 15px #ff0000;
+            }
+            20%, 24%, 55% {        
+                text-shadow: 0 0 2px #ff0000;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="title">Hackstage</div>
+        
+        <div class="subtitle">
+            hacked by hackstage<br>
+            su seguridad es una mierda no borrare nada pero arreglen sus sistema
+        </div>
+    </div>
+
+</body>
+</html>
